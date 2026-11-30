@@ -6,18 +6,24 @@ rss: true
 
 {/* Written by the DNZ release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v2.6.0**, released November 28, 2026. To install or upgrade to it:
+The latest release is **v2.6.1**, released November 30, 2026. To install or upgrade to it:
 
 ```bash
-docker pull terrificci/dnz:2.6.0
-docker pull terrificci/dnz-proxy:2.6.0   # a server that only runs DNZ Proxy
-curl -fsSL https://raw.githubusercontent.com/terrific-ci/dnz/main/install.sh | sh -s -- --version 2.6.0
+docker pull terrificci/dnz:2.6.1
+docker pull terrificci/dnz-proxy:2.6.1   # a server that only runs DNZ Proxy
+curl -fsSL https://raw.githubusercontent.com/terrific-ci/dnz/main/install.sh | sh -s -- --version 2.6.1
 ```
 
 The `latest` image tag and the install script without `--version` always get this release; see
 [Install](/deploy/install).
 
-<Update label="v2.6.0" description="November 28, 2026" tags={["Latest"]}>
+<Update label="v2.6.1" description="November 30, 2026" tags={["Latest"]}>
+
+- **Uptime: a red day now says why.** When a day in a monitor's bar is coloured by an incident you wrote (a major outage, say) rather than by DNZ's own checks, hovering the day names that incident and whether it is still open, on the Uptime page and on the public status page. Before, such a day could show 100% of checks passing in red with no reason given. An incident that is still open keeps colouring each day until it is resolved.
+
+</Update>
+
+<Update label="v2.6.0" description="November 28, 2026">
 
 - **A new look for the web UI.** A calmer dark (and light) theme that keeps DNZ's blue, flat cards with fine borders, and the key numbers of the Overview in a glowing strip at the top. The sidebar has a menu search (press `/`), a **+** button for creating things, zones you can pin, groups that fold, a compact icon-only mode, and the server's name, role, uptime and address at the bottom. The top bar shows where you are, **Find…** (⌘K), the division switcher, health, incidents and your account. Every Overview tab follows the new style.
 - **Meet Denz, DNZ's mascot.** On the sign-in page it follows your pointer, reads along as you type your user name, covers its eyes for the password, warns about Caps Lock, shakes its head at a wrong password and cheers when you get in. It also keeps you company during setup, connecting Cloudflare, changing your password, two-factor setup, the "page not found" page and first-run empty lists, and sits small in the sidebar, where it looks worried while DNS upstreams are down. Click it for a reaction or a DNS tip; with *Reduce motion* turned on in your system it only blinks.
