@@ -61,6 +61,7 @@ The stream stays open and must not be buffered by a reverse proxy in front of DN
 | Method and path | What it does |
 | --- | --- |
 | `GET /api/proxy/analytics` | Traffic, the most requested URLs and top lists, added up over the nodes |
+| `GET /api/proxy/analytics/hosts` | Requests of every hostname over a short span, added up over the nodes |
 | `GET /api/proxy/logs` | Request log, newest first |
 | `GET /api/proxy/visitors` | Distinct visitors of every hostname DNZ Proxy serves, per hour |
 | `GET /api/divisions/{id}/zones/visitors` | The same per zone of a division |
@@ -81,6 +82,11 @@ nodes in `nodes`, with `answered: false` and an `error` for any that didn't answ
   counts [peak concurrency](/proxy/dnz-proxy#peak-concurrency); then each `series` point has
   `peak_inflight` and `peak_connections` (the nodes' peaks added up) and `totals` the busiest
   bucket's. They are 0 with `host`: peaks are a node's, not a hostname's.
+- `/api/proxy/analytics/hosts` takes `proxy_id` (required), `from` and `to` (RFC 3339; by default the
+  last two minutes). `hosts` maps every hostname that had traffic to `requests`, `status_5xx` and
+  `blocked`; a hostname that isn't listed had none. `asked` and `answered` count the nodes: with
+  `answered` at 0 the counts are unknown, not zero. Nodes send only their minute counters, so it is
+  cheap enough to call every few seconds, for a live view of which sites are busy.
 - `/api/proxy/visitors` takes `hours` (1 to 168, default 24). `hours` lists each hour's start;
   `hosts` maps every hostname DNZ Proxy serves (`*.example.com` for a wildcard route) to `total`,
   `series` (one count per hour) and `capped` (a floor). `available` is false when no node answered,
