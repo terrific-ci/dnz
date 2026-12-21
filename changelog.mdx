@@ -6,18 +6,25 @@ rss: true
 
 {/* Written by the DNZ release workflow on every release. Edits here are overwritten. */}
 
-The latest release is **v2.6.1**, released November 30, 2026. To install or upgrade to it:
+The latest release is **v2.7.0**, released December 21, 2026. To install or upgrade to it:
 
 ```bash
-docker pull terrificci/dnz:2.6.1
-docker pull terrificci/dnz-proxy:2.6.1   # a server that only runs DNZ Proxy
-curl -fsSL https://raw.githubusercontent.com/terrific-ci/dnz/main/install.sh | sh -s -- --version 2.6.1
+docker pull terrificci/dnz:2.7.0
+docker pull terrificci/dnz-proxy:2.7.0   # a server that only runs DNZ Proxy
+curl -fsSL https://raw.githubusercontent.com/terrific-ci/dnz/main/install.sh | sh -s -- --version 2.7.0
 ```
 
 The `latest` image tag and the install script without `--version` always get this release; see
 [Install](/deploy/install).
 
-<Update label="v2.6.1" description="November 30, 2026" tags={["Latest"]}>
+<Update label="v2.7.0" description="December 21, 2026" tags={["Latest"]}>
+
+- **API: requests of every site at once.** `GET /api/proxy/analytics/hosts?proxy_id=` answers how many requests each hostname on a DNZ Proxy had over the last two minutes (or a span you give with `from` and `to`), with server errors and blocked requests, in one call. It is light enough to ask every few seconds, so a dashboard can show which sites are busy right now.
+- **Security:** the libraries DNZ uses to send email, read JSON, and handle SSH and P-521 keys are updated to versions that fix known holes. One of them let a line break in an email address slip extra commands to the mail server.
+
+</Update>
+
+<Update label="v2.6.1" description="November 30, 2026">
 
 - **Uptime: a red day now says why.** When a day in a monitor's bar is coloured by an incident you wrote (a major outage, say) rather than by DNZ's own checks, hovering the day names that incident and whether it is still open, on the Uptime page and on the public status page. Before, such a day could show 100% of checks passing in red with no reason given. An incident that is still open keeps colouring each day until it is resolved.
 
